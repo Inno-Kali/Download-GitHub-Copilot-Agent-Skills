@@ -1,0 +1,18 @@
+# SAMPLE ONLY: rename to quality.yml after adapting to your stack.
+name: Example Quality Checks
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Run project checks
+        run: bash scripts/check.sh
